@@ -115,11 +115,16 @@ class Parser:
     # -------- Expression Parser --------
     # precedence: comparison > additive > multiplicative > primary
 
-    #    +
-    #   / \
-    #  5   *
-    #     / \
-    #      3   2
+    """    +
+          / \
+          5  *
+            / \
+            3   2
+        ("BinaryOp", "+",
+        ("Value", 5),
+        ("BinaryOp", "*", ("Value", 3), ("Value", 2))
+    )
+    """
     def expression(self):
         return self.comparison()
 
